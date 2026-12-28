@@ -16,9 +16,9 @@ const TEXT: Record<Lang, { title: string; body: string; reload: string; reset: s
 function lang(): Lang {
   try {
     const l = JSON.parse(localStorage.getItem("tarkov.captureRegion") || "{}").lang;
-    return l === "en" || l === "ru" || l === "zh" ? l : "ko";
+    return l === "ru" || l === "zh" ? l : "en";
   } catch {
-    return "ko";
+    return "en";
   }
 }
 

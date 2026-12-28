@@ -21,7 +21,7 @@ import { RadarPanel, type RadarState, RADAR_SIZE_KEY, loadRadarSize, RADAR_WIDTH
 import { prefetchMap, loadMapTextScale, saveMapTextScale } from "./RadarMap";
 import { useStorageSync } from "./storageSync";
 import { buildProofFor, licenseProofFor, setPartyIdent } from "./buildIdent";
-import { pickUiLang, type UiLang } from "./firstLang";
+import { migrateUiLangToEnglishFirst, pickUiLang, type UiLang } from "./firstLang";
 import { SetupCheck, SafetyNote } from "./SetupCheck";
 import { MAP_SHARE_MERGED_KEY, loadMapShareAsked, loadMapShareOn, setMapShareConsent, useMapShareAuto } from "./MapShare";
 import { Icon } from "./Icon";
@@ -1461,7 +1461,7 @@ const DEFAULT_REGION: Region = {
   groundOffsetY: 30,
   groundWidth: 160,
   groundHeight: 30,
-  lang: "ko",
+  lang: "en",
   gameMode: "regular",
   hideDelaySec: 5,
   autoHide: true,
@@ -1785,7 +1785,7 @@ async function applyMonitorScaling(force: boolean): Promise<Region | null> {
 
 const getGameLang = (r: Region): GameLang => r.gameLang ?? dataLang(r.lang);
 
-// 처음 켠 PC 의 화면 언어를 윈도우 언어로(firstLang.ts) — 고른 값은 본 창이 지표(help lang:auto:…)로 한 번만 보낸다
+// First-run UI language and OS locale are reported once from the main window.
 let firstLangPick: { lang: UiLang; os: string } | null = null;
 function loadRegion(): Region {
   let raw: string | null = null;
@@ -1813,6 +1813,7 @@ function loadRegion(): Region {
       merged.sectionOrder = order;
       // 언어 값 검증: 모르는 UI 언어는 기본값, 게임 언어는 OCR 이 읽는 ko/en/ru 만(zh 는 UI 전용).
       if (!(merged.lang in T)) merged.lang = DEFAULT_REGION.lang;
+      merged.lang = migrateUiLangToEnglishFirst(merged.lang, localStorage);
       if (merged.gameLang != null && !["ko", "en", "ru"].includes(merged.gameLang)) merged.gameLang = undefined;
       return merged;
     }
@@ -8647,8 +8648,8 @@ function App() {
                 value={region.lang}
                 onChange={(e) => updateRegion("lang", e.target.value as Lang)}
               >
-                <option value="ko">한국어</option>
                 <option value="en">English</option>
+                <option value="ko">한국어</option>
                 <option value="ru">Русский</option>
                 <option value="zh">简体中文</option>
               </select>
@@ -8659,8 +8660,8 @@ function App() {
                 value={getGameLang(region)}
                 onChange={(e) => updateRegion("gameLang", e.target.value as GameLang)}
               >
-                <option value="ko">한국어</option>
                 <option value="en">English</option>
+                <option value="ko">한국어</option>
                 <option value="ru">Русский</option>
               </select>
             </div>
