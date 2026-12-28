@@ -1,4 +1,295 @@
-<p align="center">🇬🇧 <b><a href="#english">English</a></b> &nbsp;·&nbsp; 🇰🇷 <a href="#korean">한국어</a> &nbsp;·&nbsp; 🇷🇺 <a href="https://tarkov.aquapado.com/ru">Русский</a> &nbsp;|&nbsp; 🌐 <a href="https://tarkov.aquapado.com/en">Official site (EN)</a> / <a href="https://tarkov.aquapado.com">공식 사이트 (KO)</a></p>
+<p align="center">🇬🇧 <b><a href="#english">English</a></b> · 🇰🇷 <a href="#korean">한국어</a></p>
+
+<a id="english"></a>
+
+# Tarkov Price Overlay — English Guide
+
+> **Hover an item in Tarkov, press F2** — instantly see flea market prices, trader prices, barters, crafts, and quest requirements as a transparent overlay on top of the game.
+
+**[⬇ Download Latest](https://github.com/pado8/tarkov-price-overlay-releases/releases/latest)** · Free · Windows
+
+---
+
+## 📸 In Action
+
+### Side-by-side map position
+
+In **Settings → Map**, enable **Side-by-side map** and choose **Map side → Left / Right**. The choice is saved on this PC. Existing installations keep the map on the right by default. Portrait monitors keep the price card above the map. The window resize handle stays at the bottom-right corner in either landscape layout.
+
+In the inventory, hover an item and press F2 once its name tooltip appears; for loose loot in raid, press F2 as soon as you look at it — the card appears in about a second.
+
+![Main lookup card](assets/screenshots/en/01-main-lookup.png)
+
+Flea current/24h range/last trade · top trader price · barters (both directions) · hideout crafts · **quest requirements** all in one card. Weight efficiency (₽/kg) and per-slot price (₽/slot) auto-calculated.
+
+---
+
+## ✨ Who is this for?
+
+- Tired of alt-tabbing to wiki/price sites every time you pick up loot
+- Want to instantly judge whether a found item is worth selling
+- Need to know if an item is used in hideout / quest before vendoring it
+- Want barter/craft material values at a glance
+
+---
+
+## 🚀 Features
+
+| Feature | Description |
+|---|---|
+| **One-key lookup** | Hover, press F2, see prices in ~1 second |
+| **🗺️ Map** | One press of the game's screenshot key → extracts, transits, quest objectives, boss zones and story objectives with direction & distance from you. Side-by-side mode puts price cards next to the full map (no game memory read) |
+| **Flea market** | Current price · 24h range · last trade · ₽/slot |
+| **Trader info** | Best trader price · buy-from vendors · required trader level |
+| **Barter** | Both directions — barters that produce / consume this item |
+| **Hideout crafts** | Recipes that use this item as an ingredient |
+| **Hideout upgrade reqs** | Which station / level upgrade needs this item, and how many |
+| **Quest info** | Required quests · quantity · FiR status · auto-sync your own progress |
+| **History** | Last 15 lookups auto-saved, click to re-query |
+| **PVP / PVE** | Separate price data per game mode |
+| **Weight efficiency** | ₽/kg conversion to compare carry value |
+| **KO / EN / RU** | Switch UI language instantly (Korean · English · Russian beta) |
+| **📖 Wiki link** | Open the item's wiki page straight from the card |
+| **Outage resilience** | If tarkov.dev goes down, it fails over to a backup source and keeps working |
+| **Auto-update** | In-app update banner → one-click install when a new version is out (toggle in settings) |
+| **Transparent overlay** | Always-on-top, auto-hide, freely draggable |
+
+---
+
+## 🛡️ Safety (about ban risk)
+
+The biggest concern in the Tarkov community, so to be straight with you:
+
+This program uses **screen capture + OCR (text recognition) only**.
+
+- ❌ Does **NOT** read/write game process memory
+- ❌ Does **NOT** inject DLLs
+- ❌ Does **NOT** hook the game window or use low-level keyboard hooks
+- ❌ Does **NOT** modify any game files
+- ✅ Uses standard Win32 desktop capture (BitBlt) + a transparent topmost window + `RegisterHotKey` (OS-level hotkey)
+- 🗺️ Map: reads only the coordinates the game writes into screenshot file names, the map-loading lines of the game's `application` log and the quest-condition warning lines of the `output` log (to infer story chapter progress) — all on this PC. Screenshots (images) are never sent; the anonymous stats get the number of map opens, raid counts per map/mode counted from the log, the game build number and the public IDs of quests missing from the data. Coordinates are sent only as **map data** (part of the anonymous usage stats from v1.4.0): a PC that sends stats also sends only the map/position/facing numbers from screenshot file names, about once a day under a random anonymous ID (no images, dates, times or install ID). Code: `python-core/map_share.py`.
+
+Technically this is **the same category as YouTube screen recorders or Discord screen sharing**. It is fundamentally different from memory hacks, ESP, or aimbots.
+
+That said, **this tool is not officially sanctioned by BSG/BattlEye**. Their policy can change, so use is at your own risk. No bans have been reported for similar OCR-based overlay tools to date, but no one can guarantee 100% safety.
+
+---
+
+## 📦 Download
+
+Grab one from **[Releases](https://github.com/pado8/tarkov-price-overlay-releases/releases/latest)**:
+
+- **Installer** (`*-x64-setup.exe`) — recommended
+- **Portable** (`*-portable.zip`) — extract and run `tarkov-price-overlay.exe`
+
+> ⚠️ **Windows SmartScreen warning**
+> Click "More info" → "Run anyway". The executable is unsigned (cost reasons), but contains no malware.
+
+---
+
+## 🎯 How to Use
+
+### 1. First launch
+
+- Runs in the **system tray** (bottom-right)
+- **First launch downloads the OCR model** (1–5 min, one-time)
+
+### 2. In-game
+
+1. Make the item name visible on screen (hover inventory, aim at ground item, etc.)
+2. Press **F2**
+3. Overlay card appears with prices
+
+### 3. Recent lookups — click the 🕒 icon
+
+Want to recheck something you just looked up? Click 🕒 in the card header to see the last 15 lookups; click any entry to re-query.
+
+![History panel](assets/screenshots/en/02-history.png)
+
+
+### 3-4. Map — one press of the screenshot key, a map from where you stand
+
+Press the game's **screenshot key (PrtScn by default)** and the map shows extracts, transits, active quest objectives, boss zones and main-story chapter objectives with **direction, distance and floor difference** from your position. The position updates only when you take a screenshot; the app reads only the **coordinates the game writes into the screenshot file name** and the game's text logs (never game memory).
+
+- Settings → Map → **'Show map when you take a screenshot'**: the map pops up on every screenshot
+- Settings → **'Side-by-side map'**: fills the current monitor with price cards on the left and the full map on the right (or takes over a second monitor)
+- Turn on **'Pass the lookup key to the game too'** and set the game's screenshot key to the same key: one press looks up prices and refreshes the map. A read shows prices; a miss (outside the inventory) shows the map
+- The **door a looked-up key opens** on the current map is marked too
+- Game screenshots are 5–7 MB each, so **'Auto-clean map screenshots'** moves only the ones with coordinates to the Recycle Bin, oldest first
+
+![Map](assets/screenshots/en/07-map.png)
+
+![Side-by-side map mode](assets/screenshots/en/08-wide.png)
+
+Map images: [tarkov.dev SVG](https://github.com/the-hideout/tarkov-dev-svg-maps) (CC BY-NC-SA 4.0) · tile maps: The Lab & The Labyrinth © Tarkov.dev, Icebreaker © TarkovBOT.eu · game data, coordinates and item images: [tarkov.dev](https://tarkov.dev) · story objective coordinates: szepiz/tarkov-quest-data (CC0) · some data (uses of untradeable items, example builds): [Escape from Tarkov Wiki](https://escapefromtarkov.fandom.com) (CC BY-NC-SA) · open-source notices (MIT texts): [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)
+
+### 4. If recognition is off
+
+Adjust the **capture region** in settings — make sure only the item name text falls inside the capture box.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| X offset | `10` | Horizontal start from cursor (px) |
+| Y offset | `-75` | Vertical start from cursor (px) |
+| Width | `300` | Capture area width |
+| Height | `70` | Capture area height |
+
+### 5. Move the overlay
+
+Drag any blank area of the card to reposition. Position is auto-saved.
+
+---
+
+## ⚙️ Settings & Customization
+
+Click the gear (⚙) icon to open settings.
+
+![Settings panel](assets/screenshots/en/03-settings.png)
+
+| Setting | Description |
+|---|---|
+| Language | Korean / English / Russian (beta) |
+| Game mode | PVP / PVE (price data is separated) |
+| Hotkey | Lookup hotkey (default `F2`) |
+| Toggle card hotkey | Show/hide overlay (default `Shift+F2`) |
+| Sound notification | Ding on lookup complete |
+| Hide delay | Auto-hide delay (1–60 seconds) |
+| Font size | 12px – 20px |
+| Display items | Toggle each section: 24h range, last trade, weight/efficiency, buy from, barters, crafts, hideout upgrade reqs, quests |
+| Panels open by default | Expand barter/craft/quest panels on first render |
+| Auto update check | Check for new versions on startup |
+| Advanced mode | OCR correction editor (`misread → correct name` mappings) |
+
+Turn everything off → minimal card showing just price. Turn everything on → rich card like the first screenshot. Tune to your playstyle.
+
+---
+
+## ❓ FAQ
+
+**Q. What is this?**
+A. A Windows overlay that shows Escape from Tarkov item prices without alt-tabbing. Hover an item in game, press F2, and a translucent card appears over the game with flea market price, the best trader to sell to and where to buy, barters in both directions, hideout crafts and upgrade requirements, and which quests need the item plus your own progress.
+
+**Q. Is it free?**
+A. Yes, it's free. It's MIT open source — you can review the full code on GitHub and build it yourself.
+
+**Q. Does it really work in-game? No alt-tabbing?**
+A. Yes, it draws as a transparent overlay on top of the game. Set Tarkov's graphics to **borderless fullscreen** (exclusive fullscreen makes Windows block every overlay) and run the app **as administrator** so the hotkey reaches the game.
+
+**Q. Where does the price data come from? What if that server goes down?**
+A. From tarkov.dev, a community-run public API. No game memory and no account data are used. If it has an outage, the app switches to a backup data source automatically and keeps working.
+
+**Q. Which languages are supported?**
+A. Korean, English and Russian (beta). Item recognition reads your game client's language, so set the app's language to match the game.
+
+
+**Q. Nothing happens when I press F2.**
+A. The OCR model may still be downloading on first launch (up to 5 min). If it still fails, re-register the hotkey in Settings. Another program might be holding F2 — try a different key.
+
+**Q. F2 works on desktop but does nothing inside Tarkov.**
+A. Privilege mismatch. Tarkov runs as **administrator** (BattlEye requires it), but this app runs as a normal user. Windows UIPI (User Interface Privilege Isolation) blocks key delivery to lower-privilege processes while a higher-privilege window has focus.
+
+**Fix**: Right-click `tarkov-price-overlay.exe` (or its shortcut) → **"Run as administrator"**. To avoid clicking through this every launch, set the shortcut's Properties → Compatibility → "Run this program as an administrator".
+
+If you're in **Exclusive Fullscreen**, switch Tarkov's graphics setting to **"Borderless Fullscreen"** as well — exclusive fullscreen blocks every overlay tool at the OS level, regardless of privilege.
+
+**Q. Wrong item name or "no match" result.**
+A. See "capture region" above. Tune X/Y offset so only the item name is inside the capture box.
+
+**Q. Same item keeps getting misread.**
+A. Settings → enable **Advanced mode** → save a `misread → correct name` mapping. Auto-applied next time.
+
+**Q. PVE prices look wrong.**
+A. Switch **Game mode** to PVE in Settings.
+
+**Q. Dual monitor / 4K / 125% scaling — coordinates are off.**
+A. Per-monitor DPI is handled. If still off, fine-tune capture X/Y offset.
+
+**Q. SmartScreen / antivirus flags it.**
+A. Unsigned executable. Click "More info → Run anyway". See "Safety" section for technical details.
+
+**Q. Will I get banned?**
+A. See "Safety" section above. Screen capture + OCR is fundamentally different from memory hacks/ESP. That said, BSG has not officially sanctioned this tool, so use at your own risk.
+
+**Q. Where does the X button go?**
+A. Hides to the system tray. Press F2 or click the tray icon to bring it back. Right-click the tray icon → Exit to fully quit.
+
+**Q. Bug reports / feedback?**
+A. Open a [GitHub Issue](https://github.com/pado8/tarkov-price-overlay-releases/issues) or email floe9235@gmail.com.
+
+---
+
+## 📜 Changelog (recent)
+
+- **v1.4.5** — **Fixed the map lagging by seconds in long game sessions** (with story 'Auto' on) + **condition tags after extract names** ((GPS), (no bag), (Strength7), (UN·€150), (lever) — visible without clicking) + **click an extract to see its fee or required item** + **more Season 2 extract requirements** (Customs Trailer Park GPS · Interchange Exit to Railway Strength 7 and Roadside Pipeline backpack rule · Ground Zero Endurance 5 · Shoreline Tunnel Intellect 7 · UN extracts on Streets and Lighthouse · late-opening extracts; rows not confirmed first-hand are marked 'unconfirmed') + **fixed nothing showing when a key was clicked** (64 keys found only at mixed key spots · shows which map when the current one has none)
+- **v1.4.4** — **Season 2 (game 1.4.0.0) support**: on the season-mode map, **click an extract to see its season requirement** ('Not hostile to UN Force' on 9 extracts across Customs, Woods, Interchange, Shoreline and Ground Zero · the backpack rule at Meat Truck Hatch on Ground Zero · the backpack rule at the northern UN extract and the GPS item requirement at Outskirts on Woods) + **scav extracts opened to PMCs for the raid show on the PMC map** + **click the map name to pick another map** + the new map End of the Line is recognised by name (no map image yet) + the card now says so while the season flea market is still closed + last season's season-mode quest progress is not carried into a new season · 2 Season 2 Peacekeeper quests + extracts renamed in game 1.4.0.0 are recognised + fixed a downloaded update not installing on PCs where the game is started first
+- **v1.4.3** — **Map in its own window + pin where a key spawns + season-mode map**: **show the map in a separate window** (price card over the game, full map on another monitor · Settings › Map) + **click a 🔑 key in the quest list to pin where it spawns** on the map + **the season-mode map reads season data** (season-only extracts, new bosses) + wider map view + turning off 'Always on top' + 'not required' mark for quest keys + Ground Zero mine spots + **roll back to the previous version** and staged rollout + 14 UI / engine fixes
+- **v1.4.2** — **Fixes for things that broke in v1.4.1**: **where a key can spawn** when you look it up, **pinning key spots 📌 on the map** and **party quest sharing** did not work in v1.4.1 + removed two lines shown by mistake in Settings › Lookup
+- **v1.4.1** — **Quest keys marked automatically + 48 missing quests + BTR departure sync + first-run language**: keys needed by your active quests are **marked as 'my key' automatically** (cleared when the quest is done · keys you turn off are remembered separately for PVP and PVE) + **48 missing quests** (17 plus Forklift Certified and Capacity Check come in from the log automatically, the rest via 'Add quests yourself') + **estimated BTR position synced to the departure signal in the game log** + **the first-run UI language follows Windows** (PCs already using the app keep their setting) + fewer wrong lookups + boss chances per PvE / PvP · Korean extract names match the game · Russian / Chinese extract names use the game's translations + version check inside the update signature + fixes: stuck hotkey recording leaving F2 dead · app closing on UAC 'No' · a failed update check showing 'up to date' · engine not starting with a corrupted quest state file · half-written quest notifications being missed · raid clock running after the raid, and more
+- **v1.4.0** — **Raid clock + estimated BTR position + switches**: **raid time left** at the top right of the map (read from the game log, so it is right even when you join a Scav raid late · red under 10 min · big map, side-by-side and minimap) + **estimated BTR position** on Streets, Woods and Lighthouse (one BTR per raid — the app cannot tell which of its 4 routes it takes, so each candidate spot is shown as 'Guess 1–4'; click for stopped / leaves in / margin · checked against game logs) + a **'Switches' map layer** (power, levers, buttons and trap switches; switches that open an extract show '→ extract') + **change map right from the minimap** (also in the separate minimap window) + **'Add quests manually'** (search all unfinished quests and add them as in progress) + server-maintenance notices starting with 🛠 pop up for 10 s at launch + fixes: extracts and switches inside boss/cultist zones could not be clicked · the card was cut off when returning from the minimap · transit labels vanished first when zooming out · clearer guidance and diagnostics for PCs whose engine crashes on an unsupported CPU instruction + map data sharing merged into the anonymous usage stats (PCs that turned map data sharing off in earlier versions do not send it)
+- **v1.3.9** — **Where keys spawn + Battle Pass documents + party map picks + tidier settings**: looking up a key now shows **where it can spawn loose** (spots on the current map and the nearest distance, or counts per map) on the card and as teal dots on the map, pin it with 📌 + a **'Battle Pass documents' map layer** (216 spots where documents have appeared, 11 maps) + the **loot container layer** is back (filter by kind) + mark quest objectives **'Done'** + party members share their active quests for a **'good maps to play together'** pick + minimap **hold-to-hide key and on/off key**, default minimap zoom 120 m + 'Distance · Direction · Height' labels on the map list + looking up a Gunsmith weapon shows a **'Gunsmith weapon' block** + ammo matrix for weapon presets too + lookups from the 'No free space' banner when your bag is full + fixed trade-screen prices glued to the name **matching an expensive preset** + fixed shared extracts disappearing in Scav raids + settings **reorganized into 6 tabs** (help behind ⓘ, rarely used options under 'Advanced') + 44 Korean quest names now match the game + BTR stop names stay in the game's English + PCs where the engine crashes on an unsupported CPU instruction restart it in **safe CPU mode** + security hardening (engine input checks, DevTools off in release builds, library updates) + privacy notes now match what is actually sent
+- **v1.3.8** — **Maps lower themselves when the raid ends + corrected quest spots + season-ready**: the **minimap hides and the side-by-side window lowers** when a raid ends (back on the next raid's loading) + **one screenshot of the extract list (O twice) shows only your extracts** + **quest spots corrected across all maps** (positions and heights, 'move to area' objectives, all candidate spots shown, 10 quest key fixes) + **auto lookup** (price card when an item name tooltip appears, no F2 — turn it on in Settings › Hotkeys, with a toggle hotkey) + hint for unexamined items and lookups from reordered or half-read names + **ready for the season end and the new season** (quest resets and prestige detected automatically, 'switch mode' hint when season prices are unavailable, stalled market prices flagged) + **hazard zones cleaned up** (out-of-map sniper zones, minefields and danger boxes as one non-overlapping red area) + **boss and cultist zones** (hand-corrected, PVE bosses and chances, per-floor boss zones, cultists marked 'night raids only' on Factory and 'level 21+ raids only' on Ground Zero) + 'BTR stops' chip · map floor hotkey · per-map zoom memory · variants of the same map removed from the map picker
+- **v1.3.7** — **Cleaner map + more accurate quests and story**: fixed the **price engine never starting** when another program (e.g. the Anki add-on AnkiConnect) uses port 8765 (now switches to 18765 / 28765 automatically) + fixed the map showing **'No in-progress quests found'** when your setting's game mode differs from the mode you actually play (while the game runs, quests follow the game log's mode) + price cards now say **'You seem to be playing PVE — Switch to PVE'** when the modes differ + fixed F2 on a spot with no tooltip **showing an unrelated item** + fixed **quest points drawn twice** on the map (objectives at the same spot are one point) + map labels, area names, floor tags and boss badges no longer cover each other + boss zones split per building, cultists shown separately, map-wide bosses at the map's top-left corner, 'Goons' naming + **better story progress** (no more lost steps or finished earlier steps shown again; steps without objective data are dimmed) + **mark quests as in progress yourself** on the map when the game log has no record of them + 'Wipe reset' is now **'Start quest progress over'** (also for prestige) + fixed slow PCs being counted as a failed engine start + map data sharing now skips hideout and menu screenshots + party, map data, backup and site-sync requests now carry an official-build check value (derived from the install ID, no new requests) + more anonymous stats (no new server requests)
+- **v1.3.6** — **Crash fix + data backup**: fixed the app **closing by itself now and then** during play (a rare crash while several windows are in use) + fixed **F2 lookups doing nothing** after the app window was refreshed with F5 while focused (F5 / Ctrl+R refresh is now blocked in the app window) + **data backup**: back up your settings and progress (hideout, completed quests, faction, promos) from the guide site's 'My overlay data backup', and accept a restore in the confirmation window the app shows (a banner shows the result · restoring a backup from another PC also carries over its install ID) + **map text size** 80–200% ('Map text size' under the map — labels, area names and party names, minimap too · for 4K screens) + 'Setup check' and 'What this app reads' now live only at the top of Settings, not under the map + turned off hiding map targets based on story steps checked on the guide site + very old versions can be shown a one-line update notice + more anonymous stats (lookup failure kinds, abnormal exit count, etc. — no new server requests)
+- **v1.3.5** — **Restock alert + steadier lookups**: **trader restock alert** (Settings, off by default — a Windows notification plus an on-screen banner n minutes before the traders you pick restock; trader chips show 🔔 on · 🔕 off) + click a **lever / power extract** to highlight the switches to flip, in order + better **My extracts only** (a screenshot taken after opening the extract list with O in game is read as the list right away, and quick consecutive screenshots are no longer skipped) + when the capture box misses, **the app finds the tooltip around the cursor, reads it and fits the box** (also with a shared screenshot key · a box you adjusted moves only after 5 misses in a row, with 'Undo' on the card) + fixed capture settings 'Reset' blocking auto-fit + card book button: keys open the guide's key page + the tour is down to 11 steps and asks whether to continue after your first lookup + a downloaded update is kept so it isn't downloaded again next launch + click the taskbar button to bring back a hidden card + the price engine no longer stays behind after a crash · waits if another program holds port 8765 + the admin-rights tip comes first when the lookup key never reaches the game + repeated empty reads point to the manual + map data sharing: removed the prompt at launch (only people who turned it on send, once a day) + the Raid prep button is removed for now because it differed from the guide site's 'Raid prep'
+- **v1.3.4** — **Map display cleanup**: removed the loot containers layer and the nearby container count on locked doors. The key name and owned-key marking stay.
+- **v1.3.3** — **More map info + window & map stability**: **loot containers** on the map (7 color-coded groups, toggle each) + click a locked door for **the key that opens it and nearby containers**, mark owned keys · movement trail · raid time left (estimate) + **Raid prep** (the map's quest objectives, extract conditions, boss chances, hazards and what to bring on one screen) + **area labels** (KO/EN/RU) + **resize the map directly** ('Map size' under the map → drag edge handles for width and height) + side-by-side **map above or below** (portrait monitors, feedback #62) + **Setup check** (Settings) + 'In progress (from the app)' on the guide's story page + map buttons in one row right under the map + **capture box auto-fit** (older ultrawide installs, other monitors; a box you adjusted is left alone) + book button → guide item dictionary + fixed the window disappearing when toggling side-by-side after F2, a flash when switching, the row under the map being cut off and the card shaking while resizing the map + state fixes (Close ✕ the second time, chosen map resetting, …) + Smart App Control handling + hardened local price engine + engine crash error names added to diagnostics
+- **v1.3.2** — **Map quality-of-life**: choose whether the **side-by-side map sits on the left or right** (Settings → Map → Map side, default right — contributed by ahastings, thank you!) + drop the minimap near a screen corner or edge and it **snaps into place** (can be turned off) + **keep a minimap over the game while the side-by-side big map is on another monitor** (Settings) + the map's **Party and Minimap buttons were pushed off-screen** below the target list → now one row right under the map with the map picker and size + a downloaded update now **installs the next time you start the app**, even after shutting down the PC (postponed while the game is running) + main-story objectives checked on the guide site now disappear from the app map (the link never worked because of an app-side issue; just opening a chapter page no longer switches the map's chapter) + faster item reading on 4K screens + Send map data (when on): coordinates with an unknown map are no longer sent · stops sending and stops asking when collection is closed + cleaned up source and license credits (bottom of Settings · THIRD_PARTY_NOTICES.txt)
+- **v1.3.1** — **First-run tour + stability & speed**: on first launch a **quick tour** walks through each header button (F2, moving the window, Recent, Map, side-by-side, Settings, Hide — it opens the map and side-by-side view to show layers, My exits, map tools, Party and resizing; replay it from Settings) + fixed lag and jittering text when moving the window with Settings open (jitter kept going after stopping at 125% scaling) + fixed the window flickering back and forth when moved to a monitor with different scaling or left across two monitors + if the minimap or card covers your gear, turn on **'Step aside on mouse-over'** in Settings (in game, hovering makes it see-through and clicks go to the game; off by default — feedback #58 · hold Ctrl while hovering when you need to click the overlay) + the map now **switches during the raid loading screen** (exits and quest spots first; position and distances from the first screenshot) + fixed some of your exits being missed from the exit-list screenshot (e.g. 4 of 6 on Streets) + fixed the map chip not switching to PMC in PVE after screenshotting the exit list (previous raid's side carried over; now detected from your exits) + fewer in-game frame drops on screenshots/lookups (fewer CPU cores for text reading, price engine below game priority, skipped when the shared screenshot key shows no tooltip) + when the developer replies to your feedback it now shows in the app as **'💬 Reply from the developer'** (still anonymous) + the first map after launching no longer takes ~5 s + less than half the CPU while the card/minimap is shown and while idle + price lists are refreshed only for the game language/mode you use (fewer CPU spikes every 10 min) + fixed 'Recent' entries showing 'no results' or a similarly named item after changing the game language + F2 is fast again on PCs where it got slower since 1.2.7 (especially 1920×1080; the tooltip-wait check missed on screens other than 2560×1440 — fixed, and it turns itself off if it still keeps missing) + the price engine no longer dies once after a quick relaunch/update (waits for the port) + 'starting up' notice right after launch + if your antivirus quarantines the price engine (tarkov-server.exe) you now get restore/exception steps right away instead of 'auto-recovering' + first-time users see header icon labels and a one-line hint on key settings + wiki data attribution (map note and bottom of Settings) + optional **Send map data**: asked once when you launch the app (off by default); when on, only screenshot coordinate numbers are sent about once a day to improve the map — untick it in Settings to stop
+- **v1.3.0** — **👥 Party rooms + 🗺️ map overhaul**: **Party** in the map panel → create a room and share the 6-digit code to see each other's positions (up to 5, nicknames/aliases) + **minimap mode** (just the map, small, over the game, move it with ⠿) + quest dots **per floor you are viewing** (other floors dimmed + floor name, click to switch) + **my exits only** (screenshot with the extract list (O) open and only this raid's usable extracts remain) + **automatic PMC/Scav raid detection** (extract chips) + fixed the Reserve map image being offset north/south + screenshot pickup 1 s → 0.4 s + map options shown before a map is chosen. Card: **flea net** (after fees), keep notice, what no-price items are for, **your faction** (BEAR/USEC — other faction's quests hidden). **Start card** for first-time users (F2 · screenshot key · ⚙) and a **User manual** button at the top of Settings ([manual](https://tarkov.aquapado.com/guide/en/manual/)), **Show in taskbar** (on by default, off = tray only), **Simplified Chinese UI** (contributor translation). Fixes: card vanishing when hovered (#55), card vanishing when dragged across monitors, window growing then shrinking when maximized, 'looking up…' flashing on every out-of-inventory screenshot when the lookup key is shared with the screenshot key. Feedback can **attach diagnostics** (optional, off by default).
+- **v1.2.7** — **Waits for the inventory tooltip**: pressing F2 before the tooltip appears now waits briefly (up to 0.6 s) and reads the tooltip instead of the slot text (ground labels are read immediately) + far fewer false matches on empty spots + fixed a second lookup firing when Shift is released before F2 + **New items**: a miss refreshes the item list right away, cards tell **'Not tradeable' (flea-banned) from 'No price yet' (new item)**, and a note right after a game update + 📖 buttons on cards, quests and hideout rows open **our guide** + first-setup helper after 3 misses in a row + **Map**: resizable, remembered side-by-side window (feedback #54), cards above / map below on portrait monitors (#53), Shift+F2 hides the map panel too, 🔒 view lock (new screenshots keep your view), 'Bigger me', **extract objectives such as 'use the vehicle extract' are marked** (e.g. Burning Rubber on Ground Zero), one-line reason when no quests show + with 'Pass the lookup key to the game too', hiding with Shift+F2 no longer pops back on the resulting screenshot and an empty-spot F2 no longer leaves the last card + one-click switch from portable to installer + first-run stats notice matches what is actually sent
+- **v1.2.6** — **🗺️ New: in-game map**: press the game's screenshot key (PrtScn by default) and the map shows **extracts, transits, active quest objectives, boss zones and main-story objectives with direction and distance from where you stand** + **'Side-by-side map'** in Settings fills your monitor with price cards on the left and the full map on the right (or takes over a second monitor) + the **door a looked-up key opens** on the current map + no game memory is read — only the coordinates the game writes into screenshot file names and its text logs. Details: objectives of the **10 story chapters** (Tour, Batya…) as purple dots, with the **current chapter inferred from the game log** · boss zones as rounded outlines around spawn points (badge only when the area is unknown), Goons' Water Treatment Plant on Lighthouse included, Rogues shown like snipers (crosshair) · Labs and Labyrinth map images · more sniper spots + with **'Pass the lookup key to the game too'** on, a read shows prices and a miss shows the map, and the card no longer sticks on 'Looking up…' + fixed untradeable variants hiding a priced item + **card block order** setting (feedback #51) + settings panel rework, unified icons, minimize button + **quiet auto-update** (downloads in the background, installs when you close the app; can be turned off) + secondary price source for outages + site sync follows the app's quest server (PvE etc.)
+- **v1.2.5** — **Season character support + quest sync overhaul**: pick Settings → Game mode → **Season** for season (KORD BREACH) prices, barters, crafts and hideout info, with season quest progress synced separately (from feedback) + **PvE prestige detected automatically** — quest progress restarts from that moment on its own (no wipe reset needed) + **fixed PvE quests being recorded as PvP** (when the overlay was started before the game, that session's quests went to PvP) + switching characters without restarting the game no longer mixes PvE / Season / PvP progress + **ammo comparison table restored** (empty during the data-source outage, two reports) + **how many items a barter needs (×N)** and a **crafts that use this item** panel (from feedback) + **click hideout / quest rows on the card to mark them done** + new settings 'Highlight last trade' and a 'Service status' page + item misreads fixed (AK-74N matched as AKS-74N, PP-9 Klin ammo table)
+- **v1.2.4** — **Quest / barter / craft / hideout info restored during outages**: when the data source (tarkov.dev) is down, v1.2.3 showed prices only; the backup source now supplies **quests, barters, crafts and hideout requirements too** (from feedback: "it doesn't show which quest needs this") + **📖 wiki link button** next to the item name (two user requests) + more reliable anonymous stats (queued and retried instead of dropped on failure — no user-facing change)
+- **v1.2.3** — **Data-source outage resilience (hotfix)**: when tarkov.dev's GraphQL API goes down (it had a multi-day outage in July 2026), price lookups used to fail entirely — the app now automatically falls back to a backup data source (json.tarkov.dev) so **flea & trader price lookups keep working**. During the outage barter/quest/craft/hideout info may be missing (prices are fine), and **full features return automatically** once tarkov.dev is back.
+- **v1.2.2** — **Same-name mismatch fix** (feedback): looking up items with overlapping names (like the MP9) showed attachments — suppressors, stocks — instead of the gun; now the gun is matched first on name collisions + **Multi-monitor hover fix** (feedback): on dual/multi-monitor setups with different scaling (DPI), fixed the click-through (hover) boundary being miscalculated over the overlay card + **fewer background calls** (anonymous-stats send interval tuned — saves server resources with no user-facing change)
+- **v1.2.1** — **Wipe reset** (Settings → Quest sync): after a Tarkov wipe/season start, ignore quest history from before that moment and re-sync fresh — fixes last season's completions resurrecting. Recoverable via 'Manual sync' + **seasonal session guard** (July season prep — quest events from unrecognized new game modes no longer pollute permanent PVP progress) + **full-inventory lookup fix** (when your bag is full and the game shows "Not enough space (ItemName)" centered on screen, the item name is now recognized and priced) + **much faster lookups** (removed redundant network re-checks that ran per unmatched OCR string — measured 2.6s → 0.5s for the same lookup, new-item detection preserved)
+- **v1.2.0** — **Russian support (beta)**: Russian UI + Cyrillic item-name OCR for the Russian game client (switch in Settings → Language — beta, feedback welcome!) + **smarter item picking** (when the capture box catches a row of inventory icons, the lookup now prefers the item under your cursor instead of a neighbor — short ammo names at traders misread less) + **tooltip & dual-monitor fixes** + **more accurate stats** (one PC counts once across reinstalls — still no personal data) + **batched telemetry** (fewer background network calls) + in-app announcements in Russian
+- **v1.1.4** — **5 user-feedback improvements**: **quest-locked barters labeled** (barters gated behind a quest used to look available — now a 🔒 quest-name badge shows the gate, turning into a green ✓ once the quest tracker sees that quest completed) + **hideout craft preview** (crafts your station level can't run yet stay listed, dimmed with a "Lv N required" badge — plan ahead) + **full-name hover tooltips** (hover short names like 6B5-16 / MBSS to see the full item name — main card, barters, crafts and the ammo matrix) + **ammo-pack row highlight** (looking up a boxed ammo pack, e.g. an M855A1 box, now highlights that round's row in the matrix) + **trade-screen OCR fix** (price labels and "the trader cannot buy this item" lines under the item name no longer pollute the lookup) + **card stays while hovered** (auto-hide used to close the card under your cursor — the countdown now starts only after the cursor leaves) + hideout level settings start expanded
+- **v1.1.3** — **focus-steal hotfix** (after the card auto-hid, pressing your hotkey to re-show it pulled keyboard focus onto the overlay, so ESC/Tab went to the overlay instead of the game — your inventory wouldn't close, dangerous mid-raid. The overlay now reappears on top without taking focus; clicking it still activates it for settings/typing) + anonymous stats now note the **lookup-hotkey binding** (default F2 / custom / mouse) and **registration failures** — to tell whether "never pressed F2" users simply rebound the key (never raw search text or screenshots)
+- **v1.1.2** — **Pin window 📌** (lock the overlay position so it can't be dragged mid-raid) + **auto-hide toggle** (keep the price card always on screen if you prefer) + **background-only transparency** (dim the card background while text stays crisp) + **hideout FiR badges** (shows which upgrade materials must be Found in Raid) + **install size cut roughly in half** (dead-weight libraries stripped — portable users: delete the old folder and extract fresh) + **more reliable lookups** (missed captures auto-retry with a wider scan, "Failed to fetch" auto-retry + sidecar auto-restart, exact matching for OCR character mix-ups like 0/O & 5/S, rapid F2 no longer stacks duplicate OCR) + **hardened local API** (only the app itself can reach it) + fixed the Korean mouse-hotkey label in the English UI
+- **v1.1.1** — **single-instance** (relaunching surfaces the existing window instead of stacking duplicate tray icons) + **"Relaunch as admin" button** when F2 doesn't fire in-game (one-click fix for the Tarkov-runs-elevated UIPI mismatch) + **clearer update flow** (a popup explains the app closes and the installer needs a moment, plus progress text — no more "is it stuck?") + **server-driven announcements** (push in-app notices without an app update) + anonymous stats now include **elevation (admin/non-admin)** and **lookup-failure category** (empty/junk/no_match) for breakage diagnosis — never raw search text or screenshots.
+- **v1.1.0** — **In-app feedback** (posts to the DB instead of mailto; optional screenshot, pasted or picked, client-compressed) + **unified drag-resize handle** (bottom-right corner sizes card width/height; in settings it sizes the settings panel — replaces the separate ns-resize bar; absolute-positioned so it tracks the visible corner) + **"untradeable" notice** when an item has no flea AND no trader price (new quest keycards from Icebreaker read as broken otherwise) + **ground-loot OCR fix** (the tooltip-background HSV filter was dropping ground labels that sit on the game world — skipped for ground captures) + **dynamic caliber formatting** (new ammo calibers auto-format e.g. 762x51→7.62x51 without a code edit) + **opt-out anonymous stats** with lookup-outcome telemetry (nomatch/noprice + matched item id) for post-patch breakage detection + ad slot replaced with a donation nudge.
+- **v1.0.11** — **Capture-region modal** with a cyan crosshair marking the mouse reference point + finer-grained sliders (±500 offset, 1000 max) + **dual-monitor recovery** (auto-snap to primary on startup when the saved position is off-screen + new tray menu "Recover position") + **OCR robustness**: multi-candidate fragment retry with score-based selection so the actual tooltip text wins over icon-baked labels (RatCola, M882…), plus prefix fallback for long item names that exceed the capture box + **ammo-box matrix** (hovering ammo packs now opens the caliber-comparison panel) + **Icebreaker (0.16) compatibility** — new calibers `.308 ME` and `9.3x64` displayed properly + lookup hot-path micro-optimizations.
+- **v1.0.10** — **Auto-update** (toggle on → get notified, click 'Install now', done) + **Hideout level tracker** (set your current upgrade level per station in Settings → completed stations dim out on the price card automatically) + **per-mode quest tracking** (PVP/PVE stored separately) + manual folder picker for quest sync + quest display mode dropdown.
+- **v1.0.9** — Installer now auto-closes the running overlay before install/upgrade (no more half-uninstalled state). New **Game language** setting separate from UI language — for players running an English EFT client with a Korean UI (or vice versa). Quest-sync label clarified.
+- **v1.0.8** — QHD/4K auto-scaling on first launch + **live preview rectangles** (red/yellow boxes follow cursor) for the capture-region editor + slider-with-text fields + drag-resizable settings panel + fast junk-OCR rejection (2-minute hang → instant empty) + design-token cleanup (brighter greys for transparent-mode readability, explicit Korean font fallback).
+- **v1.0.7** — Inline ammo-comparison matrix (auto-shows on weapon/round captures, sortable by penetration with AC1-6 dots) + ground-item capture fallback + shortName alias matching for English OCR + S/A/B/C/D loot-tier badges (₽-per-slot weighted by Kappa/quest needs) + admin-rights warning banner.
+- **v1.0.6** — Tracker now recognizes live EFT (BSG launcher) install layout. New "Hideout upgrade requirements" panel on the lookup card.
+- **v1.0.5** — Quest auto-sync via EFT log parsing. Portable README encoding fix. Fullscreen FAQ.
+- **v1.0.4** — Fixes: scrollbar lingering after auto-hide, F2 not working after X-to-tray, tray notification spamming on every X click, etc.
+- **v1.0.3** — Game mode label simplified to 'PVP', README polish
+- **v1.0.2** — PayPal donate tab added (international users)
+- **v1.0.1** — Font-size-change card cropping fixed, font range 12–20px, copyright notice
+- **v1.0.0** — Public release
+
+Full history: [Releases](https://github.com/pado8/tarkov-price-overlay-releases/releases)
+
+---
+
+## 💝 Donate
+
+If this helps you, donations are appreciated. Two options in Settings → Donate:
+
+- **KakaoPay** (Korea)
+- **PayPal** — [paypal.me/tarkovoverlay](https://paypal.me/tarkovoverlay) (international)
+
+---
+
+## Code Signing
+This project uses the SignPath Foundation for code signing.
+
+---
+
+## 📜 License / Disclaimer
+
+- Price data: [tarkov.dev](https://tarkov.dev) (community-maintained EFT database)
+- Third-party license notices (MIT texts etc.): [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) — also shipped with the installer and portable ZIP
+- This is an **unofficial tool, not affiliated with Battlestate Games**
+- *Escape from Tarkov* and related assets are trademarks/copyright of Battlestate Games Limited
+- © 2026 pado
+
+---
+
 <a id="korean"></a>
 
 # Tarkov Price Overlay
@@ -410,290 +701,4 @@ A. [GitHub Issues](https://github.com/pado8/tarkov-price-overlay-releases/issues
 ---
 ---
 
-<a id="english"></a>
 
-# Tarkov Price Overlay — English Guide
-
-> **Hover an item in Tarkov, press F2** — instantly see flea market prices, trader prices, barters, crafts, and quest requirements as a transparent overlay on top of the game.
-
-**[⬇ Download Latest](https://github.com/pado8/tarkov-price-overlay-releases/releases/latest)** · Free · Windows
-
----
-
-## 📸 In Action
-
-### Side-by-side map position
-
-In **Settings → Map**, enable **Side-by-side map** and choose **Map side → Left / Right**. The choice is saved on this PC. Existing installations keep the map on the right by default. Portrait monitors keep the price card above the map. The window resize handle stays at the bottom-right corner in either landscape layout.
-
-In the inventory, hover an item and press F2 once its name tooltip appears; for loose loot in raid, press F2 as soon as you look at it — the card appears in about a second.
-
-![Main lookup card](assets/screenshots/en/01-main-lookup.png)
-
-Flea current/24h range/last trade · top trader price · barters (both directions) · hideout crafts · **quest requirements** all in one card. Weight efficiency (₽/kg) and per-slot price (₽/slot) auto-calculated.
-
----
-
-## ✨ Who is this for?
-
-- Tired of alt-tabbing to wiki/price sites every time you pick up loot
-- Want to instantly judge whether a found item is worth selling
-- Need to know if an item is used in hideout / quest before vendoring it
-- Want barter/craft material values at a glance
-
----
-
-## 🚀 Features
-
-| Feature | Description |
-|---|---|
-| **One-key lookup** | Hover, press F2, see prices in ~1 second |
-| **🗺️ Map** | One press of the game's screenshot key → extracts, transits, quest objectives, boss zones and story objectives with direction & distance from you. Side-by-side mode puts price cards next to the full map (no game memory read) |
-| **Flea market** | Current price · 24h range · last trade · ₽/slot |
-| **Trader info** | Best trader price · buy-from vendors · required trader level |
-| **Barter** | Both directions — barters that produce / consume this item |
-| **Hideout crafts** | Recipes that use this item as an ingredient |
-| **Hideout upgrade reqs** | Which station / level upgrade needs this item, and how many |
-| **Quest info** | Required quests · quantity · FiR status · auto-sync your own progress |
-| **History** | Last 15 lookups auto-saved, click to re-query |
-| **PVP / PVE** | Separate price data per game mode |
-| **Weight efficiency** | ₽/kg conversion to compare carry value |
-| **KO / EN / RU** | Switch UI language instantly (Korean · English · Russian beta) |
-| **📖 Wiki link** | Open the item's wiki page straight from the card |
-| **Outage resilience** | If tarkov.dev goes down, it fails over to a backup source and keeps working |
-| **Auto-update** | In-app update banner → one-click install when a new version is out (toggle in settings) |
-| **Transparent overlay** | Always-on-top, auto-hide, freely draggable |
-
----
-
-## 🛡️ Safety (about ban risk)
-
-The biggest concern in the Tarkov community, so to be straight with you:
-
-This program uses **screen capture + OCR (text recognition) only**.
-
-- ❌ Does **NOT** read/write game process memory
-- ❌ Does **NOT** inject DLLs
-- ❌ Does **NOT** hook the game window or use low-level keyboard hooks
-- ❌ Does **NOT** modify any game files
-- ✅ Uses standard Win32 desktop capture (BitBlt) + a transparent topmost window + `RegisterHotKey` (OS-level hotkey)
-- 🗺️ Map: reads only the coordinates the game writes into screenshot file names, the map-loading lines of the game's `application` log and the quest-condition warning lines of the `output` log (to infer story chapter progress) — all on this PC. Screenshots (images) are never sent; the anonymous stats get the number of map opens, raid counts per map/mode counted from the log, the game build number and the public IDs of quests missing from the data. Coordinates are sent only as **map data** (part of the anonymous usage stats from v1.4.0): a PC that sends stats also sends only the map/position/facing numbers from screenshot file names, about once a day under a random anonymous ID (no images, dates, times or install ID). Code: `python-core/map_share.py`.
-
-Technically this is **the same category as YouTube screen recorders or Discord screen sharing**. It is fundamentally different from memory hacks, ESP, or aimbots.
-
-That said, **this tool is not officially sanctioned by BSG/BattlEye**. Their policy can change, so use is at your own risk. No bans have been reported for similar OCR-based overlay tools to date, but no one can guarantee 100% safety.
-
----
-
-## 📦 Download
-
-Grab one from **[Releases](https://github.com/pado8/tarkov-price-overlay-releases/releases/latest)**:
-
-- **Installer** (`*-x64-setup.exe`) — recommended
-- **Portable** (`*-portable.zip`) — extract and run `tarkov-price-overlay.exe`
-
-> ⚠️ **Windows SmartScreen warning**
-> Click "More info" → "Run anyway". The executable is unsigned (cost reasons), but contains no malware.
-
----
-
-## 🎯 How to Use
-
-### 1. First launch
-
-- Runs in the **system tray** (bottom-right)
-- **First launch downloads the OCR model** (1–5 min, one-time)
-
-### 2. In-game
-
-1. Make the item name visible on screen (hover inventory, aim at ground item, etc.)
-2. Press **F2**
-3. Overlay card appears with prices
-
-### 3. Recent lookups — click the 🕒 icon
-
-Want to recheck something you just looked up? Click 🕒 in the card header to see the last 15 lookups; click any entry to re-query.
-
-![History panel](assets/screenshots/en/02-history.png)
-
-
-### 3-4. Map — one press of the screenshot key, a map from where you stand
-
-Press the game's **screenshot key (PrtScn by default)** and the map shows extracts, transits, active quest objectives, boss zones and main-story chapter objectives with **direction, distance and floor difference** from your position. The position updates only when you take a screenshot; the app reads only the **coordinates the game writes into the screenshot file name** and the game's text logs (never game memory).
-
-- Settings → Map → **'Show map when you take a screenshot'**: the map pops up on every screenshot
-- Settings → **'Side-by-side map'**: fills the current monitor with price cards on the left and the full map on the right (or takes over a second monitor)
-- Turn on **'Pass the lookup key to the game too'** and set the game's screenshot key to the same key: one press looks up prices and refreshes the map. A read shows prices; a miss (outside the inventory) shows the map
-- The **door a looked-up key opens** on the current map is marked too
-- Game screenshots are 5–7 MB each, so **'Auto-clean map screenshots'** moves only the ones with coordinates to the Recycle Bin, oldest first
-
-![Map](assets/screenshots/en/07-map.png)
-
-![Side-by-side map mode](assets/screenshots/en/08-wide.png)
-
-Map images: [tarkov.dev SVG](https://github.com/the-hideout/tarkov-dev-svg-maps) (CC BY-NC-SA 4.0) · tile maps: The Lab & The Labyrinth © Tarkov.dev, Icebreaker © TarkovBOT.eu · game data, coordinates and item images: [tarkov.dev](https://tarkov.dev) · story objective coordinates: szepiz/tarkov-quest-data (CC0) · some data (uses of untradeable items, example builds): [Escape from Tarkov Wiki](https://escapefromtarkov.fandom.com) (CC BY-NC-SA) · open-source notices (MIT texts): [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)
-
-### 4. If recognition is off
-
-Adjust the **capture region** in settings — make sure only the item name text falls inside the capture box.
-
-| Setting | Default | Meaning |
-|---|---|---|
-| X offset | `10` | Horizontal start from cursor (px) |
-| Y offset | `-75` | Vertical start from cursor (px) |
-| Width | `300` | Capture area width |
-| Height | `70` | Capture area height |
-
-### 5. Move the overlay
-
-Drag any blank area of the card to reposition. Position is auto-saved.
-
----
-
-## ⚙️ Settings & Customization
-
-Click the gear (⚙) icon to open settings.
-
-![Settings panel](assets/screenshots/en/03-settings.png)
-
-| Setting | Description |
-|---|---|
-| Language | Korean / English / Russian (beta) |
-| Game mode | PVP / PVE (price data is separated) |
-| Hotkey | Lookup hotkey (default `F2`) |
-| Toggle card hotkey | Show/hide overlay (default `Shift+F2`) |
-| Sound notification | Ding on lookup complete |
-| Hide delay | Auto-hide delay (1–60 seconds) |
-| Font size | 12px – 20px |
-| Display items | Toggle each section: 24h range, last trade, weight/efficiency, buy from, barters, crafts, hideout upgrade reqs, quests |
-| Panels open by default | Expand barter/craft/quest panels on first render |
-| Auto update check | Check for new versions on startup |
-| Advanced mode | OCR correction editor (`misread → correct name` mappings) |
-
-Turn everything off → minimal card showing just price. Turn everything on → rich card like the first screenshot. Tune to your playstyle.
-
----
-
-## ❓ FAQ
-
-**Q. What is this?**
-A. A Windows overlay that shows Escape from Tarkov item prices without alt-tabbing. Hover an item in game, press F2, and a translucent card appears over the game with flea market price, the best trader to sell to and where to buy, barters in both directions, hideout crafts and upgrade requirements, and which quests need the item plus your own progress.
-
-**Q. Is it free?**
-A. Yes, it's free. It's MIT open source — you can review the full code on GitHub and build it yourself.
-
-**Q. Does it really work in-game? No alt-tabbing?**
-A. Yes, it draws as a transparent overlay on top of the game. Set Tarkov's graphics to **borderless fullscreen** (exclusive fullscreen makes Windows block every overlay) and run the app **as administrator** so the hotkey reaches the game.
-
-**Q. Where does the price data come from? What if that server goes down?**
-A. From tarkov.dev, a community-run public API. No game memory and no account data are used. If it has an outage, the app switches to a backup data source automatically and keeps working.
-
-**Q. Which languages are supported?**
-A. Korean, English and Russian (beta). Item recognition reads your game client's language, so set the app's language to match the game.
-
-
-**Q. Nothing happens when I press F2.**
-A. The OCR model may still be downloading on first launch (up to 5 min). If it still fails, re-register the hotkey in Settings. Another program might be holding F2 — try a different key.
-
-**Q. F2 works on desktop but does nothing inside Tarkov.**
-A. Privilege mismatch. Tarkov runs as **administrator** (BattlEye requires it), but this app runs as a normal user. Windows UIPI (User Interface Privilege Isolation) blocks key delivery to lower-privilege processes while a higher-privilege window has focus.
-
-**Fix**: Right-click `tarkov-price-overlay.exe` (or its shortcut) → **"Run as administrator"**. To avoid clicking through this every launch, set the shortcut's Properties → Compatibility → "Run this program as an administrator".
-
-If you're in **Exclusive Fullscreen**, switch Tarkov's graphics setting to **"Borderless Fullscreen"** as well — exclusive fullscreen blocks every overlay tool at the OS level, regardless of privilege.
-
-**Q. Wrong item name or "no match" result.**
-A. See "capture region" above. Tune X/Y offset so only the item name is inside the capture box.
-
-**Q. Same item keeps getting misread.**
-A. Settings → enable **Advanced mode** → save a `misread → correct name` mapping. Auto-applied next time.
-
-**Q. PVE prices look wrong.**
-A. Switch **Game mode** to PVE in Settings.
-
-**Q. Dual monitor / 4K / 125% scaling — coordinates are off.**
-A. Per-monitor DPI is handled. If still off, fine-tune capture X/Y offset.
-
-**Q. SmartScreen / antivirus flags it.**
-A. Unsigned executable. Click "More info → Run anyway". See "Safety" section for technical details.
-
-**Q. Will I get banned?**
-A. See "Safety" section above. Screen capture + OCR is fundamentally different from memory hacks/ESP. That said, BSG has not officially sanctioned this tool, so use at your own risk.
-
-**Q. Where does the X button go?**
-A. Hides to the system tray. Press F2 or click the tray icon to bring it back. Right-click the tray icon → Exit to fully quit.
-
-**Q. Bug reports / feedback?**
-A. Open a [GitHub Issue](https://github.com/pado8/tarkov-price-overlay-releases/issues) or email floe9235@gmail.com.
-
----
-
-## 📜 Changelog (recent)
-
-- **v1.4.5** — **Fixed the map lagging by seconds in long game sessions** (with story 'Auto' on) + **condition tags after extract names** ((GPS), (no bag), (Strength7), (UN·€150), (lever) — visible without clicking) + **click an extract to see its fee or required item** + **more Season 2 extract requirements** (Customs Trailer Park GPS · Interchange Exit to Railway Strength 7 and Roadside Pipeline backpack rule · Ground Zero Endurance 5 · Shoreline Tunnel Intellect 7 · UN extracts on Streets and Lighthouse · late-opening extracts; rows not confirmed first-hand are marked 'unconfirmed') + **fixed nothing showing when a key was clicked** (64 keys found only at mixed key spots · shows which map when the current one has none)
-- **v1.4.4** — **Season 2 (game 1.4.0.0) support**: on the season-mode map, **click an extract to see its season requirement** ('Not hostile to UN Force' on 9 extracts across Customs, Woods, Interchange, Shoreline and Ground Zero · the backpack rule at Meat Truck Hatch on Ground Zero · the backpack rule at the northern UN extract and the GPS item requirement at Outskirts on Woods) + **scav extracts opened to PMCs for the raid show on the PMC map** + **click the map name to pick another map** + the new map End of the Line is recognised by name (no map image yet) + the card now says so while the season flea market is still closed + last season's season-mode quest progress is not carried into a new season · 2 Season 2 Peacekeeper quests + extracts renamed in game 1.4.0.0 are recognised + fixed a downloaded update not installing on PCs where the game is started first
-- **v1.4.3** — **Map in its own window + pin where a key spawns + season-mode map**: **show the map in a separate window** (price card over the game, full map on another monitor · Settings › Map) + **click a 🔑 key in the quest list to pin where it spawns** on the map + **the season-mode map reads season data** (season-only extracts, new bosses) + wider map view + turning off 'Always on top' + 'not required' mark for quest keys + Ground Zero mine spots + **roll back to the previous version** and staged rollout + 14 UI / engine fixes
-- **v1.4.2** — **Fixes for things that broke in v1.4.1**: **where a key can spawn** when you look it up, **pinning key spots 📌 on the map** and **party quest sharing** did not work in v1.4.1 + removed two lines shown by mistake in Settings › Lookup
-- **v1.4.1** — **Quest keys marked automatically + 48 missing quests + BTR departure sync + first-run language**: keys needed by your active quests are **marked as 'my key' automatically** (cleared when the quest is done · keys you turn off are remembered separately for PVP and PVE) + **48 missing quests** (17 plus Forklift Certified and Capacity Check come in from the log automatically, the rest via 'Add quests yourself') + **estimated BTR position synced to the departure signal in the game log** + **the first-run UI language follows Windows** (PCs already using the app keep their setting) + fewer wrong lookups + boss chances per PvE / PvP · Korean extract names match the game · Russian / Chinese extract names use the game's translations + version check inside the update signature + fixes: stuck hotkey recording leaving F2 dead · app closing on UAC 'No' · a failed update check showing 'up to date' · engine not starting with a corrupted quest state file · half-written quest notifications being missed · raid clock running after the raid, and more
-- **v1.4.0** — **Raid clock + estimated BTR position + switches**: **raid time left** at the top right of the map (read from the game log, so it is right even when you join a Scav raid late · red under 10 min · big map, side-by-side and minimap) + **estimated BTR position** on Streets, Woods and Lighthouse (one BTR per raid — the app cannot tell which of its 4 routes it takes, so each candidate spot is shown as 'Guess 1–4'; click for stopped / leaves in / margin · checked against game logs) + a **'Switches' map layer** (power, levers, buttons and trap switches; switches that open an extract show '→ extract') + **change map right from the minimap** (also in the separate minimap window) + **'Add quests manually'** (search all unfinished quests and add them as in progress) + server-maintenance notices starting with 🛠 pop up for 10 s at launch + fixes: extracts and switches inside boss/cultist zones could not be clicked · the card was cut off when returning from the minimap · transit labels vanished first when zooming out · clearer guidance and diagnostics for PCs whose engine crashes on an unsupported CPU instruction + map data sharing merged into the anonymous usage stats (PCs that turned map data sharing off in earlier versions do not send it)
-- **v1.3.9** — **Where keys spawn + Battle Pass documents + party map picks + tidier settings**: looking up a key now shows **where it can spawn loose** (spots on the current map and the nearest distance, or counts per map) on the card and as teal dots on the map, pin it with 📌 + a **'Battle Pass documents' map layer** (216 spots where documents have appeared, 11 maps) + the **loot container layer** is back (filter by kind) + mark quest objectives **'Done'** + party members share their active quests for a **'good maps to play together'** pick + minimap **hold-to-hide key and on/off key**, default minimap zoom 120 m + 'Distance · Direction · Height' labels on the map list + looking up a Gunsmith weapon shows a **'Gunsmith weapon' block** + ammo matrix for weapon presets too + lookups from the 'No free space' banner when your bag is full + fixed trade-screen prices glued to the name **matching an expensive preset** + fixed shared extracts disappearing in Scav raids + settings **reorganized into 6 tabs** (help behind ⓘ, rarely used options under 'Advanced') + 44 Korean quest names now match the game + BTR stop names stay in the game's English + PCs where the engine crashes on an unsupported CPU instruction restart it in **safe CPU mode** + security hardening (engine input checks, DevTools off in release builds, library updates) + privacy notes now match what is actually sent
-- **v1.3.8** — **Maps lower themselves when the raid ends + corrected quest spots + season-ready**: the **minimap hides and the side-by-side window lowers** when a raid ends (back on the next raid's loading) + **one screenshot of the extract list (O twice) shows only your extracts** + **quest spots corrected across all maps** (positions and heights, 'move to area' objectives, all candidate spots shown, 10 quest key fixes) + **auto lookup** (price card when an item name tooltip appears, no F2 — turn it on in Settings › Hotkeys, with a toggle hotkey) + hint for unexamined items and lookups from reordered or half-read names + **ready for the season end and the new season** (quest resets and prestige detected automatically, 'switch mode' hint when season prices are unavailable, stalled market prices flagged) + **hazard zones cleaned up** (out-of-map sniper zones, minefields and danger boxes as one non-overlapping red area) + **boss and cultist zones** (hand-corrected, PVE bosses and chances, per-floor boss zones, cultists marked 'night raids only' on Factory and 'level 21+ raids only' on Ground Zero) + 'BTR stops' chip · map floor hotkey · per-map zoom memory · variants of the same map removed from the map picker
-- **v1.3.7** — **Cleaner map + more accurate quests and story**: fixed the **price engine never starting** when another program (e.g. the Anki add-on AnkiConnect) uses port 8765 (now switches to 18765 / 28765 automatically) + fixed the map showing **'No in-progress quests found'** when your setting's game mode differs from the mode you actually play (while the game runs, quests follow the game log's mode) + price cards now say **'You seem to be playing PVE — Switch to PVE'** when the modes differ + fixed F2 on a spot with no tooltip **showing an unrelated item** + fixed **quest points drawn twice** on the map (objectives at the same spot are one point) + map labels, area names, floor tags and boss badges no longer cover each other + boss zones split per building, cultists shown separately, map-wide bosses at the map's top-left corner, 'Goons' naming + **better story progress** (no more lost steps or finished earlier steps shown again; steps without objective data are dimmed) + **mark quests as in progress yourself** on the map when the game log has no record of them + 'Wipe reset' is now **'Start quest progress over'** (also for prestige) + fixed slow PCs being counted as a failed engine start + map data sharing now skips hideout and menu screenshots + party, map data, backup and site-sync requests now carry an official-build check value (derived from the install ID, no new requests) + more anonymous stats (no new server requests)
-- **v1.3.6** — **Crash fix + data backup**: fixed the app **closing by itself now and then** during play (a rare crash while several windows are in use) + fixed **F2 lookups doing nothing** after the app window was refreshed with F5 while focused (F5 / Ctrl+R refresh is now blocked in the app window) + **data backup**: back up your settings and progress (hideout, completed quests, faction, promos) from the guide site's 'My overlay data backup', and accept a restore in the confirmation window the app shows (a banner shows the result · restoring a backup from another PC also carries over its install ID) + **map text size** 80–200% ('Map text size' under the map — labels, area names and party names, minimap too · for 4K screens) + 'Setup check' and 'What this app reads' now live only at the top of Settings, not under the map + turned off hiding map targets based on story steps checked on the guide site + very old versions can be shown a one-line update notice + more anonymous stats (lookup failure kinds, abnormal exit count, etc. — no new server requests)
-- **v1.3.5** — **Restock alert + steadier lookups**: **trader restock alert** (Settings, off by default — a Windows notification plus an on-screen banner n minutes before the traders you pick restock; trader chips show 🔔 on · 🔕 off) + click a **lever / power extract** to highlight the switches to flip, in order + better **My extracts only** (a screenshot taken after opening the extract list with O in game is read as the list right away, and quick consecutive screenshots are no longer skipped) + when the capture box misses, **the app finds the tooltip around the cursor, reads it and fits the box** (also with a shared screenshot key · a box you adjusted moves only after 5 misses in a row, with 'Undo' on the card) + fixed capture settings 'Reset' blocking auto-fit + card book button: keys open the guide's key page + the tour is down to 11 steps and asks whether to continue after your first lookup + a downloaded update is kept so it isn't downloaded again next launch + click the taskbar button to bring back a hidden card + the price engine no longer stays behind after a crash · waits if another program holds port 8765 + the admin-rights tip comes first when the lookup key never reaches the game + repeated empty reads point to the manual + map data sharing: removed the prompt at launch (only people who turned it on send, once a day) + the Raid prep button is removed for now because it differed from the guide site's 'Raid prep'
-- **v1.3.4** — **Map display cleanup**: removed the loot containers layer and the nearby container count on locked doors. The key name and owned-key marking stay.
-- **v1.3.3** — **More map info + window & map stability**: **loot containers** on the map (7 color-coded groups, toggle each) + click a locked door for **the key that opens it and nearby containers**, mark owned keys · movement trail · raid time left (estimate) + **Raid prep** (the map's quest objectives, extract conditions, boss chances, hazards and what to bring on one screen) + **area labels** (KO/EN/RU) + **resize the map directly** ('Map size' under the map → drag edge handles for width and height) + side-by-side **map above or below** (portrait monitors, feedback #62) + **Setup check** (Settings) + 'In progress (from the app)' on the guide's story page + map buttons in one row right under the map + **capture box auto-fit** (older ultrawide installs, other monitors; a box you adjusted is left alone) + book button → guide item dictionary + fixed the window disappearing when toggling side-by-side after F2, a flash when switching, the row under the map being cut off and the card shaking while resizing the map + state fixes (Close ✕ the second time, chosen map resetting, …) + Smart App Control handling + hardened local price engine + engine crash error names added to diagnostics
-- **v1.3.2** — **Map quality-of-life**: choose whether the **side-by-side map sits on the left or right** (Settings → Map → Map side, default right — contributed by ahastings, thank you!) + drop the minimap near a screen corner or edge and it **snaps into place** (can be turned off) + **keep a minimap over the game while the side-by-side big map is on another monitor** (Settings) + the map's **Party and Minimap buttons were pushed off-screen** below the target list → now one row right under the map with the map picker and size + a downloaded update now **installs the next time you start the app**, even after shutting down the PC (postponed while the game is running) + main-story objectives checked on the guide site now disappear from the app map (the link never worked because of an app-side issue; just opening a chapter page no longer switches the map's chapter) + faster item reading on 4K screens + Send map data (when on): coordinates with an unknown map are no longer sent · stops sending and stops asking when collection is closed + cleaned up source and license credits (bottom of Settings · THIRD_PARTY_NOTICES.txt)
-- **v1.3.1** — **First-run tour + stability & speed**: on first launch a **quick tour** walks through each header button (F2, moving the window, Recent, Map, side-by-side, Settings, Hide — it opens the map and side-by-side view to show layers, My exits, map tools, Party and resizing; replay it from Settings) + fixed lag and jittering text when moving the window with Settings open (jitter kept going after stopping at 125% scaling) + fixed the window flickering back and forth when moved to a monitor with different scaling or left across two monitors + if the minimap or card covers your gear, turn on **'Step aside on mouse-over'** in Settings (in game, hovering makes it see-through and clicks go to the game; off by default — feedback #58 · hold Ctrl while hovering when you need to click the overlay) + the map now **switches during the raid loading screen** (exits and quest spots first; position and distances from the first screenshot) + fixed some of your exits being missed from the exit-list screenshot (e.g. 4 of 6 on Streets) + fixed the map chip not switching to PMC in PVE after screenshotting the exit list (previous raid's side carried over; now detected from your exits) + fewer in-game frame drops on screenshots/lookups (fewer CPU cores for text reading, price engine below game priority, skipped when the shared screenshot key shows no tooltip) + when the developer replies to your feedback it now shows in the app as **'💬 Reply from the developer'** (still anonymous) + the first map after launching no longer takes ~5 s + less than half the CPU while the card/minimap is shown and while idle + price lists are refreshed only for the game language/mode you use (fewer CPU spikes every 10 min) + fixed 'Recent' entries showing 'no results' or a similarly named item after changing the game language + F2 is fast again on PCs where it got slower since 1.2.7 (especially 1920×1080; the tooltip-wait check missed on screens other than 2560×1440 — fixed, and it turns itself off if it still keeps missing) + the price engine no longer dies once after a quick relaunch/update (waits for the port) + 'starting up' notice right after launch + if your antivirus quarantines the price engine (tarkov-server.exe) you now get restore/exception steps right away instead of 'auto-recovering' + first-time users see header icon labels and a one-line hint on key settings + wiki data attribution (map note and bottom of Settings) + optional **Send map data**: asked once when you launch the app (off by default); when on, only screenshot coordinate numbers are sent about once a day to improve the map — untick it in Settings to stop
-- **v1.3.0** — **👥 Party rooms + 🗺️ map overhaul**: **Party** in the map panel → create a room and share the 6-digit code to see each other's positions (up to 5, nicknames/aliases) + **minimap mode** (just the map, small, over the game, move it with ⠿) + quest dots **per floor you are viewing** (other floors dimmed + floor name, click to switch) + **my exits only** (screenshot with the extract list (O) open and only this raid's usable extracts remain) + **automatic PMC/Scav raid detection** (extract chips) + fixed the Reserve map image being offset north/south + screenshot pickup 1 s → 0.4 s + map options shown before a map is chosen. Card: **flea net** (after fees), keep notice, what no-price items are for, **your faction** (BEAR/USEC — other faction's quests hidden). **Start card** for first-time users (F2 · screenshot key · ⚙) and a **User manual** button at the top of Settings ([manual](https://tarkov.aquapado.com/guide/en/manual/)), **Show in taskbar** (on by default, off = tray only), **Simplified Chinese UI** (contributor translation). Fixes: card vanishing when hovered (#55), card vanishing when dragged across monitors, window growing then shrinking when maximized, 'looking up…' flashing on every out-of-inventory screenshot when the lookup key is shared with the screenshot key. Feedback can **attach diagnostics** (optional, off by default).
-- **v1.2.7** — **Waits for the inventory tooltip**: pressing F2 before the tooltip appears now waits briefly (up to 0.6 s) and reads the tooltip instead of the slot text (ground labels are read immediately) + far fewer false matches on empty spots + fixed a second lookup firing when Shift is released before F2 + **New items**: a miss refreshes the item list right away, cards tell **'Not tradeable' (flea-banned) from 'No price yet' (new item)**, and a note right after a game update + 📖 buttons on cards, quests and hideout rows open **our guide** + first-setup helper after 3 misses in a row + **Map**: resizable, remembered side-by-side window (feedback #54), cards above / map below on portrait monitors (#53), Shift+F2 hides the map panel too, 🔒 view lock (new screenshots keep your view), 'Bigger me', **extract objectives such as 'use the vehicle extract' are marked** (e.g. Burning Rubber on Ground Zero), one-line reason when no quests show + with 'Pass the lookup key to the game too', hiding with Shift+F2 no longer pops back on the resulting screenshot and an empty-spot F2 no longer leaves the last card + one-click switch from portable to installer + first-run stats notice matches what is actually sent
-- **v1.2.6** — **🗺️ New: in-game map**: press the game's screenshot key (PrtScn by default) and the map shows **extracts, transits, active quest objectives, boss zones and main-story objectives with direction and distance from where you stand** + **'Side-by-side map'** in Settings fills your monitor with price cards on the left and the full map on the right (or takes over a second monitor) + the **door a looked-up key opens** on the current map + no game memory is read — only the coordinates the game writes into screenshot file names and its text logs. Details: objectives of the **10 story chapters** (Tour, Batya…) as purple dots, with the **current chapter inferred from the game log** · boss zones as rounded outlines around spawn points (badge only when the area is unknown), Goons' Water Treatment Plant on Lighthouse included, Rogues shown like snipers (crosshair) · Labs and Labyrinth map images · more sniper spots + with **'Pass the lookup key to the game too'** on, a read shows prices and a miss shows the map, and the card no longer sticks on 'Looking up…' + fixed untradeable variants hiding a priced item + **card block order** setting (feedback #51) + settings panel rework, unified icons, minimize button + **quiet auto-update** (downloads in the background, installs when you close the app; can be turned off) + secondary price source for outages + site sync follows the app's quest server (PvE etc.)
-- **v1.2.5** — **Season character support + quest sync overhaul**: pick Settings → Game mode → **Season** for season (KORD BREACH) prices, barters, crafts and hideout info, with season quest progress synced separately (from feedback) + **PvE prestige detected automatically** — quest progress restarts from that moment on its own (no wipe reset needed) + **fixed PvE quests being recorded as PvP** (when the overlay was started before the game, that session's quests went to PvP) + switching characters without restarting the game no longer mixes PvE / Season / PvP progress + **ammo comparison table restored** (empty during the data-source outage, two reports) + **how many items a barter needs (×N)** and a **crafts that use this item** panel (from feedback) + **click hideout / quest rows on the card to mark them done** + new settings 'Highlight last trade' and a 'Service status' page + item misreads fixed (AK-74N matched as AKS-74N, PP-9 Klin ammo table)
-- **v1.2.4** — **Quest / barter / craft / hideout info restored during outages**: when the data source (tarkov.dev) is down, v1.2.3 showed prices only; the backup source now supplies **quests, barters, crafts and hideout requirements too** (from feedback: "it doesn't show which quest needs this") + **📖 wiki link button** next to the item name (two user requests) + more reliable anonymous stats (queued and retried instead of dropped on failure — no user-facing change)
-- **v1.2.3** — **Data-source outage resilience (hotfix)**: when tarkov.dev's GraphQL API goes down (it had a multi-day outage in July 2026), price lookups used to fail entirely — the app now automatically falls back to a backup data source (json.tarkov.dev) so **flea & trader price lookups keep working**. During the outage barter/quest/craft/hideout info may be missing (prices are fine), and **full features return automatically** once tarkov.dev is back.
-- **v1.2.2** — **Same-name mismatch fix** (feedback): looking up items with overlapping names (like the MP9) showed attachments — suppressors, stocks — instead of the gun; now the gun is matched first on name collisions + **Multi-monitor hover fix** (feedback): on dual/multi-monitor setups with different scaling (DPI), fixed the click-through (hover) boundary being miscalculated over the overlay card + **fewer background calls** (anonymous-stats send interval tuned — saves server resources with no user-facing change)
-- **v1.2.1** — **Wipe reset** (Settings → Quest sync): after a Tarkov wipe/season start, ignore quest history from before that moment and re-sync fresh — fixes last season's completions resurrecting. Recoverable via 'Manual sync' + **seasonal session guard** (July season prep — quest events from unrecognized new game modes no longer pollute permanent PVP progress) + **full-inventory lookup fix** (when your bag is full and the game shows "Not enough space (ItemName)" centered on screen, the item name is now recognized and priced) + **much faster lookups** (removed redundant network re-checks that ran per unmatched OCR string — measured 2.6s → 0.5s for the same lookup, new-item detection preserved)
-- **v1.2.0** — **Russian support (beta)**: Russian UI + Cyrillic item-name OCR for the Russian game client (switch in Settings → Language — beta, feedback welcome!) + **smarter item picking** (when the capture box catches a row of inventory icons, the lookup now prefers the item under your cursor instead of a neighbor — short ammo names at traders misread less) + **tooltip & dual-monitor fixes** + **more accurate stats** (one PC counts once across reinstalls — still no personal data) + **batched telemetry** (fewer background network calls) + in-app announcements in Russian
-- **v1.1.4** — **5 user-feedback improvements**: **quest-locked barters labeled** (barters gated behind a quest used to look available — now a 🔒 quest-name badge shows the gate, turning into a green ✓ once the quest tracker sees that quest completed) + **hideout craft preview** (crafts your station level can't run yet stay listed, dimmed with a "Lv N required" badge — plan ahead) + **full-name hover tooltips** (hover short names like 6B5-16 / MBSS to see the full item name — main card, barters, crafts and the ammo matrix) + **ammo-pack row highlight** (looking up a boxed ammo pack, e.g. an M855A1 box, now highlights that round's row in the matrix) + **trade-screen OCR fix** (price labels and "the trader cannot buy this item" lines under the item name no longer pollute the lookup) + **card stays while hovered** (auto-hide used to close the card under your cursor — the countdown now starts only after the cursor leaves) + hideout level settings start expanded
-- **v1.1.3** — **focus-steal hotfix** (after the card auto-hid, pressing your hotkey to re-show it pulled keyboard focus onto the overlay, so ESC/Tab went to the overlay instead of the game — your inventory wouldn't close, dangerous mid-raid. The overlay now reappears on top without taking focus; clicking it still activates it for settings/typing) + anonymous stats now note the **lookup-hotkey binding** (default F2 / custom / mouse) and **registration failures** — to tell whether "never pressed F2" users simply rebound the key (never raw search text or screenshots)
-- **v1.1.2** — **Pin window 📌** (lock the overlay position so it can't be dragged mid-raid) + **auto-hide toggle** (keep the price card always on screen if you prefer) + **background-only transparency** (dim the card background while text stays crisp) + **hideout FiR badges** (shows which upgrade materials must be Found in Raid) + **install size cut roughly in half** (dead-weight libraries stripped — portable users: delete the old folder and extract fresh) + **more reliable lookups** (missed captures auto-retry with a wider scan, "Failed to fetch" auto-retry + sidecar auto-restart, exact matching for OCR character mix-ups like 0/O & 5/S, rapid F2 no longer stacks duplicate OCR) + **hardened local API** (only the app itself can reach it) + fixed the Korean mouse-hotkey label in the English UI
-- **v1.1.1** — **single-instance** (relaunching surfaces the existing window instead of stacking duplicate tray icons) + **"Relaunch as admin" button** when F2 doesn't fire in-game (one-click fix for the Tarkov-runs-elevated UIPI mismatch) + **clearer update flow** (a popup explains the app closes and the installer needs a moment, plus progress text — no more "is it stuck?") + **server-driven announcements** (push in-app notices without an app update) + anonymous stats now include **elevation (admin/non-admin)** and **lookup-failure category** (empty/junk/no_match) for breakage diagnosis — never raw search text or screenshots.
-- **v1.1.0** — **In-app feedback** (posts to the DB instead of mailto; optional screenshot, pasted or picked, client-compressed) + **unified drag-resize handle** (bottom-right corner sizes card width/height; in settings it sizes the settings panel — replaces the separate ns-resize bar; absolute-positioned so it tracks the visible corner) + **"untradeable" notice** when an item has no flea AND no trader price (new quest keycards from Icebreaker read as broken otherwise) + **ground-loot OCR fix** (the tooltip-background HSV filter was dropping ground labels that sit on the game world — skipped for ground captures) + **dynamic caliber formatting** (new ammo calibers auto-format e.g. 762x51→7.62x51 without a code edit) + **opt-out anonymous stats** with lookup-outcome telemetry (nomatch/noprice + matched item id) for post-patch breakage detection + ad slot replaced with a donation nudge.
-- **v1.0.11** — **Capture-region modal** with a cyan crosshair marking the mouse reference point + finer-grained sliders (±500 offset, 1000 max) + **dual-monitor recovery** (auto-snap to primary on startup when the saved position is off-screen + new tray menu "Recover position") + **OCR robustness**: multi-candidate fragment retry with score-based selection so the actual tooltip text wins over icon-baked labels (RatCola, M882…), plus prefix fallback for long item names that exceed the capture box + **ammo-box matrix** (hovering ammo packs now opens the caliber-comparison panel) + **Icebreaker (0.16) compatibility** — new calibers `.308 ME` and `9.3x64` displayed properly + lookup hot-path micro-optimizations.
-- **v1.0.10** — **Auto-update** (toggle on → get notified, click 'Install now', done) + **Hideout level tracker** (set your current upgrade level per station in Settings → completed stations dim out on the price card automatically) + **per-mode quest tracking** (PVP/PVE stored separately) + manual folder picker for quest sync + quest display mode dropdown.
-- **v1.0.9** — Installer now auto-closes the running overlay before install/upgrade (no more half-uninstalled state). New **Game language** setting separate from UI language — for players running an English EFT client with a Korean UI (or vice versa). Quest-sync label clarified.
-- **v1.0.8** — QHD/4K auto-scaling on first launch + **live preview rectangles** (red/yellow boxes follow cursor) for the capture-region editor + slider-with-text fields + drag-resizable settings panel + fast junk-OCR rejection (2-minute hang → instant empty) + design-token cleanup (brighter greys for transparent-mode readability, explicit Korean font fallback).
-- **v1.0.7** — Inline ammo-comparison matrix (auto-shows on weapon/round captures, sortable by penetration with AC1-6 dots) + ground-item capture fallback + shortName alias matching for English OCR + S/A/B/C/D loot-tier badges (₽-per-slot weighted by Kappa/quest needs) + admin-rights warning banner.
-- **v1.0.6** — Tracker now recognizes live EFT (BSG launcher) install layout. New "Hideout upgrade requirements" panel on the lookup card.
-- **v1.0.5** — Quest auto-sync via EFT log parsing. Portable README encoding fix. Fullscreen FAQ.
-- **v1.0.4** — Fixes: scrollbar lingering after auto-hide, F2 not working after X-to-tray, tray notification spamming on every X click, etc.
-- **v1.0.3** — Game mode label simplified to 'PVP', README polish
-- **v1.0.2** — PayPal donate tab added (international users)
-- **v1.0.1** — Font-size-change card cropping fixed, font range 12–20px, copyright notice
-- **v1.0.0** — Public release
-
-Full history: [Releases](https://github.com/pado8/tarkov-price-overlay-releases/releases)
-
----
-
-## 💝 Donate
-
-If this helps you, donations are appreciated. Two options in Settings → Donate:
-
-- **KakaoPay** (Korea)
-- **PayPal** — [paypal.me/tarkovoverlay](https://paypal.me/tarkovoverlay) (international)
-
----
-
-## Code Signing
-This project uses the SignPath Foundation for code signing.
-
----
-
-## 📜 License / Disclaimer
-
-- Price data: [tarkov.dev](https://tarkov.dev) (community-maintained EFT database)
-- Third-party license notices (MIT texts etc.): [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) — also shipped with the installer and portable ZIP
-- This is an **unofficial tool, not affiliated with Battlestate Games**
-- *Escape from Tarkov* and related assets are trademarks/copyright of Battlestate Games Limited
-- © 2026 pado

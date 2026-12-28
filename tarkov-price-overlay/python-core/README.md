@@ -1,28 +1,28 @@
-# python-core
+# Python Core
 
-Tarkov 가격 오버레이의 Python 코어 (화면 캡처 + OCR + tarkov.dev API).
+The Python backend for Tarkov Price Overlay (screen capture, OCR, and the tarkov.dev API).
 
-## 설치
+## Install
 
-```bash
+```powershell
 cd python-core
 python -m venv .venv
-.venv\Scripts\activate
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-## 실행
+## Run
 
-```bash
+```powershell
 python main.py
 ```
 
-서버: `http://127.0.0.1:8765`
+The local server listens at `http://127.0.0.1:8765`.
 
-## 엔드포인트
+## Endpoints
 
-- `GET /health` - 상태 확인
-- `POST /lookup` - 영역 캡처 → OCR → 가격 조회
+- `GET /health` — service health check
+- `POST /lookup` — capture a screen region, run OCR, and look up prices
   ```json
   { "x": 100, "y": 100, "width": 300, "height": 50 }
   ```
