@@ -165,9 +165,11 @@ if ($SkipPython) {
 if ($SkipBundle) {
     Write-Host "[build] running tauri build (--no-bundle)"
     & npm run tauri -- build --no-bundle
+    if ($LASTEXITCODE -ne 0) { throw "[build] tauri build failed (exit $LASTEXITCODE)" }
 } else {
     Write-Host "[build] running tauri build (NSIS only)"
     & npm run tauri -- build --bundles nsis
+    if ($LASTEXITCODE -ne 0) { throw "[build] tauri build failed (exit $LASTEXITCODE)" }
 }
 
 Write-Host ""

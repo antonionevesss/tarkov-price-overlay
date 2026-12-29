@@ -115,6 +115,7 @@
   },
   "plugins": {
     "updater": {
+      "allowDowngrades": true,
       "endpoints": [
         "https://github.com/pado8/tarkov-price-overlay-releases/releases/latest/download/latest.json"
       ],
